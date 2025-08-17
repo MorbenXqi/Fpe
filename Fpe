@@ -1,0 +1,64 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Events = ReplicatedStorage:WaitForChild("Events")
+local Core_Replication = Events:WaitForChild("Core_Replication")
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- 1️⃣ تشغيل أول سكربت
+do
+    local args = {
+        "Tools",
+        "Add",
+        ReplicatedStorage.Misc.Class_Highlighter,
+        player.Character
+    }
+    Core_Replication:FireServer(unpack(args))
+end
+
+task.wait(0.5) -- انتظر نصف ثانية
+
+-- 2️⃣ تشغيل ثاني سكربت
+do
+    local args = {
+        "Tools",
+        "Add",
+        game:GetService("StarterGui").Main_UI.Main.Frames.Nametags.Main_Label.Roles.None,
+        player.Character.Head.Nametag
+    }
+    Core_Replication:FireServer(unpack(args))
+end
+
+task.wait(0.5) -- انتظر نصف ثانية
+
+-- 3️⃣ تشغيل ثالث سكربت
+do
+    local args = {
+        "Text",
+        "Set",
+        player.Character.Head.Nametag.None.Display_Text,
+        "Server_Protecter",
+        "Roleplay_Name"
+    }
+    Core_Replication:FireServer(unpack(args))
+end
+
+
+
+-- Generated with Sigma Spy Github: https://github.com/depthso/Sigma-Spy
+-- Services
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+
+-- Remote
+local Core_Replication = ReplicatedStorage.Events.Core_Replication -- RemoteEvent 
+
+-- Variables
+local Roleplay_Name = Players.LocalPlayer.Character.Head.Nametag.Roleplay_Name
+
+Core_Replication:FireServer(
+    "Text",
+    "Filter",
+    Roleplay_Name,
+    "Hunter",
+    "Roleplay_Name"
+)
